@@ -962,6 +962,10 @@ function App() {
             );
     }, [theme]);
 
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [activePage]);
+
     function renderPage() {
         switch (activePage) {
             case "about":
