@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import {
     Button,
     Glass,
+    Menu,
     Sidebar,
     SidebarContent,
     SidebarFooter,
@@ -167,8 +168,55 @@ function PageHeading({ eyebrow, title, description }) {
 }
 
 function ProjectCard({ project }) {
+    const markdown = `# ${project.title}
+
+## ${project.subtitle}
+
+${project.description}
+
+### Technical overview
+${project.details.map((detail) => `- ${detail}`).join("\n")}
+
+### What I explored
+${project.focus}
+
+**Technologies:** ${project.tags.join(", ")}
+
+[${project.linkLabel}](${project.link})`;
+
+    const plainText = `${project.title}
+${project.subtitle}
+
+${project.description}
+
+Technical overview
+${project.details.map((detail) => `• ${detail}`).join("\n")}
+
+What I explored
+${project.focus}
+
+Technologies: ${project.tags.join(", ")}
+
+${project.linkLabel}: ${project.link}`;
+
     return (
         <Glass variant="clear" interactive className="project-card">
+            <div className="panel-menu">
+                <Menu
+                    aria-label={`Copy ${project.title} content`}
+                    items={[
+                        {
+                            label: "Copy as Markdown",
+                            onSelect: () => navigator.clipboard.writeText(markdown),
+                        },
+                        {
+                            label: "Copy as Plain Text",
+                            onSelect: () => navigator.clipboard.writeText(plainText),
+                        },
+                    ]}
+                />
+            </div>
+
             <article className="project-content">
                 <span className="card-label">PROJECT</span>
                 <h2>{project.title}</h2>
@@ -218,17 +266,10 @@ function HomePage({ setPage }) {
                 </p>
 
                 <div className="hero-actions">
-                    <Button
-                        variant="filled"
-                        tint="#0A84FF"
-                        onClick={() => setPage("contact")}
-                    >
+                    <Button variant="filled" tint="#0A84FF" onClick={() => setPage("contact")}>
                         Get in touch
                     </Button>
-                    <Button
-                        variant="glass"
-                        onClick={() => setPage("projects")}
-                    >
+                    <Button variant="glass" onClick={() => setPage("projects")}>
                         Explore projects
                     </Button>
                 </div>
@@ -241,6 +282,30 @@ function HomePage({ setPage }) {
                 </div>
 
                 <Glass variant="clear" interactive className="intro-panel">
+                    <div className="panel-menu">
+                        <Menu
+                            aria-label="Introduction actions"
+                            items={[
+                                {
+                                    label: "Copy as Markdown",
+                                    onSelect: () => navigator.clipboard.writeText(`# What I'm about
+
+I'm a programming student who enjoys understanding how software and computer systems work. I like experimenting with operating systems, configuring my own environments and turning technical ideas into practical projects.
+
+My work currently sits around programming, Linux customization, macOS experimentation and computer troubleshooting.`),
+                                },
+                                {
+                                    label: "Copy as Plain Text",
+                                    onSelect: () => navigator.clipboard.writeText(`What I'm about
+
+I'm a programming student who enjoys understanding how software and computer systems work. I like experimenting with operating systems, configuring my own environments and turning technical ideas into practical projects.
+
+My work currently sits around programming, Linux customization, macOS experimentation and computer troubleshooting.`),
+                                },
+                            ]}
+                        />
+                    </div>
+
                     <div className="panel-content">
                         <p>
                             I'm a programming student who enjoys understanding
@@ -286,13 +351,52 @@ function HomePage({ setPage }) {
 
                 <div className="focus-grid">
                     <Glass variant="clear" interactive className="focus-card">
+                        <div className="panel-menu">
+                            <Menu
+                                aria-label="Programming focus actions"
+                                items={[
+                                    {
+                                        label: "Copy as Markdown",
+                                        onSelect: () => navigator.clipboard.writeText(`# Programming
+
+Building my foundations in software development and backend technologies.`),
+                                    },
+                                    {
+                                        label: "Copy as Plain Text",
+                                        onSelect: () => navigator.clipboard.writeText(`Programming
+
+Building my foundations in software development and backend technologies.`),
+                                    },
+                                ]}
+                            />
+                        </div>
                         <div className="panel-content">
                             <span className="card-label">DEVELOPMENT</span>
                             <h3>Programming</h3>
                             <p>Building my foundations in software development and backend technologies.</p>
                         </div>
                     </Glass>
+
                     <Glass variant="clear" interactive className="focus-card">
+                        <div className="panel-menu">
+                            <Menu
+                                aria-label="Computer systems focus actions"
+                                items={[
+                                    {
+                                        label: "Copy as Markdown",
+                                        onSelect: () => navigator.clipboard.writeText(`# Computer systems
+
+Exploring operating systems, configuration, hardware and troubleshooting.`),
+                                    },
+                                    {
+                                        label: "Copy as Plain Text",
+                                        onSelect: () => navigator.clipboard.writeText(`Computer systems
+
+Exploring operating systems, configuration, hardware and troubleshooting.`),
+                                    },
+                                ]}
+                            />
+                        </div>
                         <div className="panel-content">
                             <span className="card-label">SYSTEMS</span>
                             <h3>Computer systems</h3>
@@ -315,6 +419,54 @@ function AboutPage() {
             />
 
             <Glass variant="clear" interactive className="content-panel">
+                <div className="panel-menu">
+                    <Menu
+                        aria-label="About page actions"
+                        items={[
+                            {
+                                label: "Copy as Markdown",
+                                onSelect: () => navigator.clipboard.writeText(`# Who I am
+
+I'm a programming student interested in software development, operating systems and the relationship between hardware and software.
+
+I enjoy experimenting with different technologies, configuring Linux environments, exploring macOS on non-Apple hardware and learning how computer systems work. I'm also interested in hardware troubleshooting and diagnosing software and system issues.
+
+## How I like to work
+
+I learn by experimenting, researching problems and building practical projects. I enjoy understanding why something works, not just getting it to work.
+
+This often means testing different configurations, investigating unexpected behaviour and refining a solution until it fits the intended workflow.
+
+## AI-assisted development
+
+I use AI-assisted tools to explore ideas, prototype features and support implementation. AI-generated code is a starting point, not a finished product: I review, test and refine it as part of my development process.
+
+Vibe coding · AI-assisted development`),
+                            },
+                            {
+                                label: "Copy as Plain Text",
+                                onSelect: () => navigator.clipboard.writeText(`Who I am
+
+I'm a programming student interested in software development, operating systems and the relationship between hardware and software.
+
+I enjoy experimenting with different technologies, configuring Linux environments, exploring macOS on non-Apple hardware and learning how computer systems work. I'm also interested in hardware troubleshooting and diagnosing software and system issues.
+
+How I like to work
+
+I learn by experimenting, researching problems and building practical projects. I enjoy understanding why something works, not just getting it to work.
+
+This often means testing different configurations, investigating unexpected behaviour and refining a solution until it fits the intended workflow.
+
+AI-assisted development
+
+I use AI-assisted tools to explore ideas, prototype features and support implementation. AI-generated code is a starting point, not a finished product: I review, test and refine it as part of my development process.
+
+Vibe coding · AI-assisted development`),
+                            },
+                        ]}
+                    />
+                </div>
+
                 <div className="panel-content prose">
                     <h2>Who I am</h2>
                     <p>
@@ -379,6 +531,25 @@ function ProjectsPage() {
             </div>
 
             <Glass variant="clear" interactive className="content-panel project-note">
+                <div className="panel-menu">
+                    <Menu
+                        aria-label="Project note actions"
+                        items={[
+                            {
+                                label: "Copy as Markdown",
+                                onSelect: () => navigator.clipboard.writeText(`# Still building
+
+This portfolio will grow as I work on new projects, explore technologies and document what I learn.`),
+                            },
+                            {
+                                label: "Copy as Plain Text",
+                                onSelect: () => navigator.clipboard.writeText(`Still building
+
+This portfolio will grow as I work on new projects, explore technologies and document what I learn.`),
+                            },
+                        ]}
+                    />
+                </div>
                 <div className="panel-content">
                     <span className="card-label">MORE TO COME</span>
                     <h2>Still building.</h2>
@@ -404,6 +575,29 @@ function SkillsPage() {
             <div className="skill-grid">
                 {skillGroups.map((group) => (
                     <Glass variant="clear" interactive className="skill-card" key={group.title}>
+                        <div className="panel-menu">
+                            <Menu
+                                aria-label={`${group.title} actions`}
+                                items={[
+                                    {
+                                        label: "Copy as Markdown",
+                                        onSelect: () => navigator.clipboard.writeText(`# ${group.title}
+
+${group.description}
+
+${group.items.map((item) => `- ${item}`).join("\n")}`),
+                                    },
+                                    {
+                                        label: "Copy as Plain Text",
+                                        onSelect: () => navigator.clipboard.writeText(`${group.title}
+
+${group.description}
+
+${group.items.join(", ")}`),
+                                    },
+                                ]}
+                            />
+                        </div>
                         <div className="panel-content">
                             <h2>{group.title}</h2>
                             <p>{group.description}</p>
@@ -436,6 +630,29 @@ function InterestsPage() {
 
             <div className="interest-list">
                 <Glass variant="clear" interactive className="interest-panel">
+                    <div className="panel-menu">
+                        <Menu
+                            aria-label="Linux interests actions"
+                            items={[
+                                {
+                                    label: "Copy as Markdown",
+                                    onSelect: () => navigator.clipboard.writeText(`# Linux & system customization
+
+I enjoy exploring Linux distributions and shaping the desktop environment around my workflow. Projects involving NixOS, Hyprland and Noctalia have helped me understand system configuration and desktop customization.
+
+Linux · NixOS · Hyprland · Noctalia`),
+                                },
+                                {
+                                    label: "Copy as Plain Text",
+                                    onSelect: () => navigator.clipboard.writeText(`Linux & system customization
+
+I enjoy exploring Linux distributions and shaping the desktop environment around my workflow. Projects involving NixOS, Hyprland and Noctalia have helped me understand system configuration and desktop customization.
+
+Linux · NixOS · Hyprland · Noctalia`),
+                                },
+                            ]}
+                        />
+                    </div>
                     <div className="panel-content">
                         <span className="card-label">01 · OPERATING SYSTEMS</span>
                         <h2>Linux & system customization</h2>
@@ -455,6 +672,29 @@ function InterestsPage() {
                 </Glass>
 
                 <Glass variant="clear" interactive className="interest-panel">
+                    <div className="panel-menu">
+                        <Menu
+                            aria-label="macOS interests actions"
+                            items={[
+                                {
+                                    label: "Copy as Markdown",
+                                    onSelect: () => navigator.clipboard.writeText(`# macOS & compatibility
+
+I'm interested in macOS, its interface and its underlying system. Experimenting with OpenCore has also given me a practical way to explore bootloaders and hardware compatibility.
+
+macOS · OpenCore · EFI · Hardware compatibility`),
+                                },
+                                {
+                                    label: "Copy as Plain Text",
+                                    onSelect: () => navigator.clipboard.writeText(`macOS & compatibility
+
+I'm interested in macOS, its interface and its underlying system. Experimenting with OpenCore has also given me a practical way to explore bootloaders and hardware compatibility.
+
+macOS · OpenCore · EFI · Hardware compatibility`),
+                                },
+                            ]}
+                        />
+                    </div>
                     <div className="panel-content">
                         <span className="card-label">02 · APPLE ECOSYSTEM</span>
                         <h2>macOS & compatibility</h2>
@@ -473,6 +713,29 @@ function InterestsPage() {
                 </Glass>
 
                 <Glass variant="clear" interactive className="interest-panel">
+                    <div className="panel-menu">
+                        <Menu
+                            aria-label="Hardware interests actions"
+                            items={[
+                                {
+                                    label: "Copy as Markdown",
+                                    onSelect: () => navigator.clipboard.writeText(`# Computer hardware & troubleshooting
+
+I'm interested in understanding how computer components work together, diagnosing problems and giving older hardware a second life through maintenance and software improvements.
+
+PC hardware · Troubleshooting · Maintenance · Diagnostics`),
+                                },
+                                {
+                                    label: "Copy as Plain Text",
+                                    onSelect: () => navigator.clipboard.writeText(`Computer hardware & troubleshooting
+
+I'm interested in understanding how computer components work together, diagnosing problems and giving older hardware a second life through maintenance and software improvements.
+
+PC hardware · Troubleshooting · Maintenance · Diagnostics`),
+                                },
+                            ]}
+                        />
+                    </div>
                     <div className="panel-content">
                         <span className="card-label">03 · HARDWARE</span>
                         <h2>Computer hardware & troubleshooting</h2>
@@ -491,6 +754,29 @@ function InterestsPage() {
                 </Glass>
 
                 <Glass variant="clear" interactive className="interest-panel">
+                    <div className="panel-menu">
+                        <Menu
+                            aria-label="Backend development interests actions"
+                            items={[
+                                {
+                                    label: "Copy as Markdown",
+                                    onSelect: () => navigator.clipboard.writeText(`# Backend development & computer systems
+
+I'm interested in how applications work behind the scenes, how data is organized and how software interacts with the systems it runs on.
+
+Backend development · Databases · Computer systems`),
+                                },
+                                {
+                                    label: "Copy as Plain Text",
+                                    onSelect: () => navigator.clipboard.writeText(`Backend development & computer systems
+
+I'm interested in how applications work behind the scenes, how data is organized and how software interacts with the systems it runs on.
+
+Backend development · Databases · Computer systems`),
+                                },
+                            ]}
+                        />
+                    </div>
                     <div className="panel-content">
                         <span className="card-label">04 · SOFTWARE</span>
                         <h2>Backend development & computer systems</h2>
@@ -523,6 +809,28 @@ function LearningPage() {
             <div className="learning-grid">
                 {learningItems.map((item) => (
                     <Glass variant="clear" interactive className="learning-card" key={item.title}>
+                        <div className="panel-menu">
+                            <Menu
+                                aria-label={`${item.title} learning actions`}
+                                items={[
+                                    {
+                                        label: "Copy as Markdown",
+                                        onSelect: () => navigator.clipboard.writeText(`# ${item.title}
+
+**${item.status}**
+
+${item.description}`),
+                                    },
+                                    {
+                                        label: "Copy as Plain Text",
+                                        onSelect: () => navigator.clipboard.writeText(`${item.title}
+${item.status}
+
+${item.description}`),
+                                    },
+                                ]}
+                            />
+                        </div>
                         <div className="panel-content">
                             <span className="card-label">{item.status.toUpperCase()}</span>
                             <h2>{item.title}</h2>
@@ -533,6 +841,25 @@ function LearningPage() {
             </div>
 
             <Glass variant="clear" interactive className="content-panel learning-note">
+                <div className="panel-menu">
+                    <Menu
+                        aria-label="Learning note actions"
+                        items={[
+                            {
+                                label: "Copy as Markdown",
+                                onSelect: () => navigator.clipboard.writeText(`# Practice makes understanding
+
+I prefer learning concepts through small experiments and practical projects. This helps me connect theory with the way software and systems behave in real use.`),
+                            },
+                            {
+                                label: "Copy as Plain Text",
+                                onSelect: () => navigator.clipboard.writeText(`Practice makes understanding
+
+I prefer learning concepts through small experiments and practical projects. This helps me connect theory with the way software and systems behave in real use.`),
+                            },
+                        ]}
+                    />
+                </div>
                 <div className="panel-content">
                     <span className="card-label">LEARNING BY DOING</span>
                     <h2>Practice makes understanding.</h2>
@@ -557,6 +884,31 @@ function ContactPage() {
             />
 
             <Glass variant="clear" interactive className="contact-panel">
+                <div className="panel-menu">
+                    <Menu
+                        aria-label="Contact actions"
+                        items={[
+                            {
+                                label: "Copy as Markdown",
+                                onSelect: () => navigator.clipboard.writeText(`# Let's talk
+
+I'm open to conversations about programming, computer systems, personal projects and technology.
+
+Email: tomas.duraes2009@gmail.com
+GitHub: https://github.com/quicktommy`),
+                            },
+                            {
+                                label: "Copy as Plain Text",
+                                onSelect: () => navigator.clipboard.writeText(`Let's talk
+
+I'm open to conversations about programming, computer systems, personal projects and technology.
+
+Email: tomas.duraes2009@gmail.com
+GitHub: https://github.com/quicktommy`),
+                            },
+                        ]}
+                    />
+                </div>
                 <div className="panel-content">
                     <h2>Let's talk.</h2>
                     <p>

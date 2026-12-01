@@ -319,6 +319,22 @@ a:hover {
     border-radius: 24px;
 }
 
+/* Panel action menus */
+
+.panel-menu {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 5;
+}
+
+/* Reserve room for the menu in each panel */
+
+.panel-content,
+.project-content {
+    padding-right: 72px;
+}
+
 .panel-content {
     padding: 28px;
 }
