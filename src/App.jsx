@@ -153,6 +153,7 @@ function App() {
 
                     <Button
                         variant="glass"
+                        size="md"
                         icon={
                             theme === "dark" ? (
                                 <SunIcon weight="fill" />
@@ -182,6 +183,7 @@ function App() {
                     <div className="hero-actions">
                         <Button
                             variant="filled"
+                            tint="#0A84FF"
                             onClick={() => {
                                 window.location.href =
                                     "mailto:tomas.duraes2009@gmail.com";
@@ -383,6 +385,7 @@ function App() {
                             <div className="hero-actions">
                                 <Button
                                     variant="filled"
+                                    tint="#0A84FF"
                                     onClick={() => {
                                         window.location.href =
                                             "mailto:tomas.duraes2009@gmail.com";
