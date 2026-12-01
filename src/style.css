@@ -190,6 +190,11 @@ a:hover {
     top: 16px;
     z-index: 50;
     margin-bottom: 48px;
+    padding-inline: clamp(32px, 4vw, 56px);
+}
+
+.container > [data-slot="toolbar"] {
+    padding-inline: clamp(32px, 4vw, 56px);
 }
 
 /* Page content */
@@ -198,6 +203,7 @@ a:hover {
     flex: 1 1 auto;
     width: 100%;
     min-width: 0;
+    padding-inline: clamp(32px, 4vw, 56px);
     animation: page-enter 0.3s ease both;
 }
 
