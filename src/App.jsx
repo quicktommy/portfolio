@@ -2,7 +2,7 @@
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { useState, useEffect, useRef } from "react";
-import { Button, TabBar } from "glisse";
+import { Button, TabBar, Glass } from "glisse";
 import { SunIcon, MoonIcon } from "@phosphor-icons/react";
 
 const projects = [
@@ -205,44 +205,50 @@ function App() {
                         <h2>About Me</h2>
                     </div>
 
-                    <div className="about-panel">
-                        <p>
-                            I'm a programming student interested in software
-                            development, operating systems and the relationship
-                            between hardware and software.
-                        </p>
+                    <Glass
+                        variant="clear"
+                        interactive
+                        className="about-panel"
+                    >
+                        <div className="about-content">
+                            <p>
+                                I'm a programming student interested in software
+                                development, operating systems and the relationship
+                                between hardware and software.
+                            </p>
 
-                        <p>
-                            I enjoy experimenting with different technologies,
-                            configuring Linux environments, exploring macOS on
-                            non-Apple hardware and learning how computer systems
-                            work. I'm also interested in hardware troubleshooting
-                            and diagnosing software and system issues.
-                        </p>
+                            <p>
+                                I enjoy experimenting with different technologies,
+                                configuring Linux environments, exploring macOS on
+                                non-Apple hardware and learning how computer systems
+                                work. I'm also interested in hardware troubleshooting
+                                and diagnosing software and system issues.
+                            </p>
 
-                        <p>
-                            My technical interests include backend development,
-                            Linux system configuration, macOS, computer hardware
-                            and software troubleshooting.
-                        </p>
+                            <p>
+                                My technical interests include backend development,
+                                Linux system configuration, macOS, computer hardware
+                                and software troubleshooting.
+                            </p>
 
-                        <div className="about-divider" />
+                            <div className="about-divider" />
 
-                        <span className="eyebrow">MY DEVELOPMENT APPROACH</span>
-                        <h3>Vibe coding & AI-assisted development</h3>
+                            <span className="eyebrow">MY DEVELOPMENT APPROACH</span>
+                            <h3>Vibe coding & AI-assisted development</h3>
 
-                        <p>
-                            I use AI-assisted tools to explore ideas, prototype
-                            features and support implementation. AI-generated
-                            code is a starting point, not a finished product:
-                            I review, test and refine it as part of my
-                            development process.
-                        </p>
+                            <p>
+                                I use AI-assisted tools to explore ideas, prototype
+                                features and support implementation. AI-generated
+                                code is a starting point, not a finished product:
+                                I review, test and refine it as part of my
+                                development process.
+                            </p>
 
-                        <span className="glass-tag approach-tag">
-                            AI-assisted development
-                        </span>
-                    </div>
+                            <span className="glass-tag approach-tag">
+                                AI-assisted development
+                            </span>
+                        </div>
+                    </Glass>
                 </section>
 
                 <section id="projects">
@@ -253,9 +259,13 @@ function App() {
 
                     <div className="project-grid">
                         {projects.map((project) => (
-                            <article className="glass-card" key={project.title}>
-                                <div className="card-shine" />
-                                <div className="card-content">
+                            <Glass
+                                variant="clear"
+                                interactive
+                                className="glass-card"
+                                key={project.title}
+                            >
+                                <article className="card-content">
                                     <span className="card-label">PROJECT</span>
                                     <h3>{project.title}</h3>
                                     <p>{project.description}</p>
@@ -275,8 +285,8 @@ function App() {
                                     >
                                         Explore project <span>↗</span>
                                     </a>
-                                </div>
-                            </article>
+                                </article>
+                            </Glass>
                         ))}
                     </div>
                 </section>
@@ -289,34 +299,47 @@ function App() {
 
                     <div className="interest-grid">
                         {skillGroups.map((group) => (
-                            <article className="interest-card" key={group.title}>
-                                <h3>{group.title}</h3>
+                            <Glass
+                                variant="clear"
+                                interactive
+                                className="interest-card"
+                                key={group.title}
+                            >
+                                <article className="interest-content">
+                                    <h3>{group.title}</h3>
+
+                                    <div className="tags">
+                                        {group.items.map((item) => (
+                                            <span className="glass-tag" key={item}>
+                                                {item}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </article>
+                            </Glass>
+                        ))}
+
+                        <Glass
+                            variant="clear"
+                            interactive
+                            className="interest-card"
+                        >
+                            <article className="interest-content">
+                                <h3>Other Interests</h3>
 
                                 <div className="tags">
-                                    {group.items.map((item) => (
+                                    {[
+                                        "Backend Development",
+                                        "Hardware Troubleshooting",
+                                        "Computer Systems",
+                                    ].map((item) => (
                                         <span className="glass-tag" key={item}>
                                             {item}
                                         </span>
                                     ))}
                                 </div>
                             </article>
-                        ))}
-
-                        <article className="interest-card">
-                            <h3>Other Interests</h3>
-
-                            <div className="tags">
-                                {[
-                                    "Backend Development",
-                                    "Hardware Troubleshooting",
-                                    "Computer Systems",
-                                ].map((item) => (
-                                    <span className="glass-tag" key={item}>
-                                        {item}
-                                    </span>
-                                ))}
-                            </div>
-                        </article>
+                        </Glass>
                     </div>
                 </section>
 
@@ -328,48 +351,61 @@ function App() {
 
                     <div className="learning-grid">
                         {learningItems.map((item) => (
-                            <article className="learning-card" key={item.title}>
-                                <span className="card-label">IN PROGRESS</span>
-                                <h3>{item.title}</h3>
-                                <p>{item.description}</p>
-                            </article>
+                            <Glass
+                                variant="clear"
+                                interactive
+                                className="learning-card"
+                                key={item.title}
+                            >
+                                <article className="learning-content">
+                                    <span className="card-label">IN PROGRESS</span>
+                                    <h3>{item.title}</h3>
+                                    <p>{item.description}</p>
+                                </article>
+                            </Glass>
                         ))}
                     </div>
                 </section>
 
                 <section id="contact">
-                    <div className="contact-panel">
-                        <span className="eyebrow">LET'S CONNECT</span>
-                        <h2>Get in touch.</h2>
-                        <p>
-                            Interested in my work? Feel free to reach out.
-                        </p>
+                    <Glass
+                        variant="clear"
+                        interactive
+                        className="contact-panel"
+                    >
+                        <div className="contact-content">
+                            <span className="eyebrow">LET'S CONNECT</span>
+                            <h2>Get in touch.</h2>
+                            <p>
+                                Interested in my work? Feel free to reach out.
+                            </p>
 
-                        <div className="hero-actions">
-                            <Button
-                                variant="filled"
-                                onClick={() => {
-                                    window.location.href =
-                                        "mailto:tomas.duraes2009@gmail.com";
-                                }}
-                            >
-                                Send me an email
-                            </Button>
+                            <div className="hero-actions">
+                                <Button
+                                    variant="filled"
+                                    onClick={() => {
+                                        window.location.href =
+                                            "mailto:tomas.duraes2009@gmail.com";
+                                    }}
+                                >
+                                    Send me an email
+                                </Button>
 
-                            <Button
-                                variant="glass"
-                                onClick={() => {
-                                    window.open(
-                                        "https://github.com/quicktommy",
-                                        "_blank",
-                                        "noopener,noreferrer"
-                                    );
-                                }}
-                            >
-                                GitHub ↗
-                            </Button>
+                                <Button
+                                    variant="glass"
+                                    onClick={() => {
+                                        window.open(
+                                            "https://github.com/quicktommy",
+                                            "_blank",
+                                            "noopener,noreferrer"
+                                        );
+                                    }}
+                                >
+                                    GitHub ↗
+                                </Button>
+                            </div>
                         </div>
-                    </div>
+                    </Glass>
                 </section>
 
                 <footer>
