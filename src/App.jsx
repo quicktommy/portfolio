@@ -1034,17 +1034,16 @@ function App() {
                             aria-label="Portfolio toolbar"
                             className="app-toolbar"
                             items={[
-                                <Button
-                                    variant="glass"
-                                    onClick={() =>
-                                        window.scrollTo({
-                                            top: 0,
-                                            behavior: "smooth",
-                                        })
-                                    }
-                                >
-                                    {pageTitles[activePage]}
-                                </Button>,
+                                [
+                                    {
+                                        label: pageTitles[activePage],
+                                        onSelect: () =>
+                                            window.scrollTo({
+                                                top: 0,
+                                                behavior: "smooth",
+                                            }),
+                                    },
+                                ],
                                 "spacer",
                                 [
                                     {
