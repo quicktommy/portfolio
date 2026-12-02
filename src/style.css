@@ -180,7 +180,7 @@ a:hover {
     min-width: 0;
     min-height: 100vh;
     margin: 0;
-    padding: 22px clamp(20px, 4vw, 48px) 0;
+    padding: 16px clamp(20px, 4vw, 48px) 0;
 }
 
 /* Global toolbar */
@@ -190,11 +190,11 @@ a:hover {
     top: 16px;
     z-index: 50;
     margin-bottom: 48px;
-    padding-inline: clamp(32px, 4vw, 56px);
+    margin-left: -44px;
 }
 
-.container > [data-slot="toolbar"] {
-    padding-inline: clamp(32px, 4vw, 56px);
+.page-scene:has(.lg-sidebar[data-state="collapsed"]) .app-toolbar {
+    margin-left: 16px;
 }
 
 /* Page content */

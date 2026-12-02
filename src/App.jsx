@@ -1060,8 +1060,8 @@ function App() {
                                     {
                                         label: theme === "dark" ? "Light appearance" : "Dark appearance",
                                         icon: theme === "dark"
-                                            ? <SunIcon weight="fill" />
-                                            : <MoonIcon weight="fill" />,
+                                            ? <SunIcon size={18} weight="fill" />
+                                            : <MoonIcon size={18} weight="fill" />,
                                         onSelect: () => setTheme(theme === "dark" ? "light" : "dark"),
                                     },
                                 ],
