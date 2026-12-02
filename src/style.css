@@ -190,7 +190,7 @@ a:hover {
     top: 16px;
     z-index: 50;
     margin-bottom: 48px;
-    margin-left: -44px;
+    margin-left: -36px;
 }
 
 .page-scene:has(.lg-sidebar[data-state="collapsed"]) .app-toolbar {
