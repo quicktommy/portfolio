@@ -22,7 +22,7 @@ import {
     Toolbar,
     ToolbarTitle,
 } from "glisse";
-import { SunIcon, MoonIcon } from "@phosphor-icons/react";
+import { Sun, Moon, Copy } from "lucide-react";
 
 const navigation = [
     {
@@ -204,6 +204,7 @@ ${project.linkLabel}: ${project.link}`;
             <div className="panel-menu">
                 <Menu
                     aria-label={`Copy ${project.title} content`}
+                    icon={<Copy size={18} />}
                     items={[
                         {
                             label: "Copy as Markdown",
@@ -285,6 +286,7 @@ function HomePage({ setPage }) {
                     <div className="panel-menu">
                         <Menu
                             aria-label="Introduction actions"
+                            icon={<Copy size={18} />}
                             items={[
                                 {
                                     label: "Copy as Markdown",
@@ -354,6 +356,7 @@ My work currently sits around programming, Linux customization, macOS experiment
                         <div className="panel-menu">
                             <Menu
                                 aria-label="Programming focus actions"
+                                icon={<Copy size={18} />}
                                 items={[
                                     {
                                         label: "Copy as Markdown",
@@ -381,6 +384,7 @@ Building my foundations in software development and backend technologies.`),
                         <div className="panel-menu">
                             <Menu
                                 aria-label="Computer systems focus actions"
+                                icon={<Copy size={18} />}
                                 items={[
                                     {
                                         label: "Copy as Markdown",
@@ -422,6 +426,7 @@ function AboutPage() {
                 <div className="panel-menu">
                     <Menu
                         aria-label="About page actions"
+                        icon={<Copy size={18} />}
                         items={[
                             {
                                 label: "Copy as Markdown",
@@ -534,6 +539,7 @@ function ProjectsPage() {
                 <div className="panel-menu">
                     <Menu
                         aria-label="Project note actions"
+                        icon={<Copy size={18} />}
                         items={[
                             {
                                 label: "Copy as Markdown",
@@ -578,6 +584,7 @@ function SkillsPage() {
                         <div className="panel-menu">
                             <Menu
                                 aria-label={`${group.title} actions`}
+                                icon={<Copy size={18} />}
                                 items={[
                                     {
                                         label: "Copy as Markdown",
@@ -633,6 +640,7 @@ function InterestsPage() {
                     <div className="panel-menu">
                         <Menu
                             aria-label="Linux interests actions"
+                            icon={<Copy size={18} />}
                             items={[
                                 {
                                     label: "Copy as Markdown",
@@ -675,6 +683,7 @@ Linux · NixOS · Hyprland · Noctalia`),
                     <div className="panel-menu">
                         <Menu
                             aria-label="macOS interests actions"
+                            icon={<Copy size={18} />}
                             items={[
                                 {
                                     label: "Copy as Markdown",
@@ -716,6 +725,7 @@ macOS · OpenCore · EFI · Hardware compatibility`),
                     <div className="panel-menu">
                         <Menu
                             aria-label="Hardware interests actions"
+                            icon={<Copy size={18} />}
                             items={[
                                 {
                                     label: "Copy as Markdown",
@@ -757,6 +767,7 @@ PC hardware · Troubleshooting · Maintenance · Diagnostics`),
                     <div className="panel-menu">
                         <Menu
                             aria-label="Backend development interests actions"
+                            icon={<Copy size={18} />}
                             items={[
                                 {
                                     label: "Copy as Markdown",
@@ -812,6 +823,7 @@ function LearningPage() {
                         <div className="panel-menu">
                             <Menu
                                 aria-label={`${item.title} learning actions`}
+                                icon={<Copy size={18} />}
                                 items={[
                                     {
                                         label: "Copy as Markdown",
@@ -844,6 +856,7 @@ ${item.description}`),
                 <div className="panel-menu">
                     <Menu
                         aria-label="Learning note actions"
+                        icon={<Copy size={18} />}
                         items={[
                             {
                                 label: "Copy as Markdown",
@@ -887,6 +900,7 @@ function ContactPage() {
                 <div className="panel-menu">
                     <Menu
                         aria-label="Contact actions"
+                        icon={<Copy size={18} />}
                         items={[
                             {
                                 label: "Copy as Markdown",
@@ -1060,8 +1074,8 @@ function App() {
                                     {
                                         label: theme === "dark" ? "Light appearance" : "Dark appearance",
                                         icon: theme === "dark"
-                                            ? <SunIcon size={18} weight="fill" />
-                                            : <MoonIcon size={18} weight="fill" />,
+                                            ? <Sun size={18} />
+                                            : <Moon size={18} />,
                                         onSelect: () => setTheme(theme === "dark" ? "light" : "dark"),
                                     },
                                 ],
